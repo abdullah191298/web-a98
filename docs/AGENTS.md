@@ -142,9 +142,9 @@ Stat numbers must be a number optionally followed by `+`. Anything else will not
 ### Skills
 - Card 01: **SOLIDWORKS** (spare parts, PVC molds).
 - Card 02: **CNC programming with PowerMill**.
-- Card 03: **Python** (with C#, tools, automation).
-- Card 04: **Software development with AI**.
-- Card 05 (full width, `.card.wide`): **CAD/CAM**, using SOLIDWORKS, PowerMill, and AI.
+- Card 03: **Software development with AI**. Uses Python and C#, and develops macros for SOLIDWORKS and PowerMill.
+- Card 04 (full width, `.card.wide`): **CAD/CAM**, using SOLIDWORKS, PowerMill, and AI.
+- The Python card was removed. Python and C# are now part of Card 03.
 - A 3-slide slider ("How I work"): precision, clean code, continuous learning. Each slide needs a matching `.dot`.
 
 ### Certificates (3 cards, in this order)
@@ -276,3 +276,4 @@ If you skip these steps, the next agent will work from wrong information. Treat 
 
 - 2026-12-11: Single-page site with anchored sections. Six real stats with counters. Three certificates (CSWP, Claude Code in Action, 1 Million Prompters). Two phone numbers and handle search button. Multi-column footer with back-to-top. Handle changed from `A98` to `Abdullah191298`. "Slipper molds" replaced by "PVC molds". Default language set to English.
 - 2026-12-11: Documentation kept only inside `web-A98/docs/`. Delivery rule added: present only `web-A98.zip`, never separate copies of the docs.
+- 2026-12-11: Python card removed from Skills. Card 03 (AI) now describes Python, C#, and macro development for SOLIDWORKS and PowerMill. Skill cards renumbered 01 to 04.
