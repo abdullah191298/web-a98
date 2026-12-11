@@ -1,0 +1,307 @@
+# AGENTS.md — Working Guide for This Site
+
+This file is for AI agents and developers who edit this site. Read it fully before making any change. It is also the agent's instruction to keep the documentation up to date (see Section 0).
+
+---
+
+## 0. Agent Responsibilities (Read First)
+
+1. **You are allowed to change the design.** When the owner asks for a visual change (layout, colors, fonts, buttons, animation, footer, sections), you may edit `assets/css/styles.css` and `index.html`. Follow `docs/DESIGN.md` for tokens and patterns. If the owner asks for something that breaks a rule in `DESIGN.md`, do it, then update `DESIGN.md` to record the new rule.
+2. **Update the docs after every change.** Every time you change the site (content, design, behavior, structure, or translations), you must update:
+   - `docs/AGENTS.md`: if you changed structure, content, rules, sections, keys, or workflow.
+   - `docs/DESIGN.md`: if you changed any color, font, size, spacing, component, or motion.
+   - Section 12 (Changelog) of this file: add one dated line describing the change.
+   Do this in the same turn as the change. Do not leave docs out of date.
+3. **Keep the docs in English.** Arabic text inside the site (visible content) stays Arabic.
+4. **Keep the package complete.** After edits, the delivered folder must still be `web-A98/` with the same structure (Section 1), and the zip `web-A98.zip` must be rebuilt.
+5. **Do not invent facts.** Numbers, dates, certificates, and links come only from the owner.
+
+---
+
+## 0.1 Delivery and Documentation Location Rule
+
+- **Docs live in one place only:** `web-A98/docs/`. Never create copies of `AGENTS.md` or `DESIGN.md` anywhere else in the outputs folder.
+- **Deliver one archive:** when presenting results, present only `web-A98.zip`. Do not present `docs/` files separately, and do not present the folder's files one by one. Presenting them separately causes duplicate copies in the user's view.
+- **Rebuild the archive** after every change, so it always contains the latest docs.
+
+---
+
+## 1. Overview
+
+A personal site for **Abdullah Mohammed Hussein**. Handle: **`Abdullah191298`** (never use `A98`).
+
+- **Single page** (`index.html`) with anchored sections.
+- **Bilingual:** English is the default, Arabic is available via the EN/AR switch.
+- **No framework and no build step.** Plain HTML, CSS, and JavaScript.
+- Role on the site: plastic mold designer and PowerMill programmer, working in CAD/CAM, currently focused on **PVC molds** (never "slipper molds").
+
+```
+web-A98/
+├── index.html                    ← The only page. Contains all sections and the footer.
+├── assets/
+│   ├── css/styles.css            ← All styling
+│   ├── js/
+│   │   ├── bot.js            ← A98 guide bot (current section, up/down buttons)
+│   │   ├── translations.js       ← All visible text, Arabic (ar) and English (en)
+│   │   ├── main.js               ← Language switch, copy buttons, WhatsApp form, meta titles
+│   │   └── enhancements.js       ← Scroll reveal, counters, slider, active-tab tracking
+│   └── img/
+│       ├── portrait.png          ← Profile photo (transparent PNG, 600×600)
+│       ├── cert-cswp.png         ← CSWP certificate
+│       ├── cert-claude-code.png  ← Claude Code in Action certificate
+│       └── cert-1m-prompters.png ← 1 Million Prompters certificate
+└── docs/
+    ├── AGENTS.md                 ← This file
+    └── DESIGN.md                 ← Design guide
+```
+
+**Script load order in `index.html` matters:**
+
+```html
+<script src="assets/js/translations.js"></script>   <!-- first -->
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/enhancements.js" defer></script>
+<script src="assets/js/bot.js" defer></script>
+```
+
+`translations.js` must load before `main.js`, because `main.js` reads the global `translations` object.
+
+---
+
+## 2. Sections and Navigation
+
+| Section | `id` | Header tab | Footer link |
+|---|---|---|---|
+| Home (hero, stats, directory) | `home` | 01 | yes |
+| About (long bio, steps, facts) | `about` | 02 | yes |
+| Skills (cards, slider) | `skills` | 03 | yes |
+| Projects (coming-soon block) | `projects` | 04 | yes |
+| Certificates (3 cards) | `certificates` | 05 | yes |
+| Contact (phones, handle, form, FAQ) | `contact` | 06 | yes |
+
+**Rules:**
+- Every section is `<section id="…" class="section">`.
+- Header tabs use `href="#id"`, and the ID must match exactly.
+- If you add a section, add it to **both** the header tabs and the footer's "Sections" column, and give it a `data-key` title.
+- Do not use `.html` links. The site is one page.
+- Active-tab tracking is automatic (`enhancements.js`), as long as IDs match.
+- The "back to top" control in the footer links to `#home`.
+
+---
+
+## 3. Translation System
+
+Every visible text has a `data-key`, and its value lives in `translations.js` under both `ar` and `en`.
+
+```html
+<h2 data-key="page_about_title">About me</h2>
+```
+
+```js
+ar: { page_about_title: "نبذة عني" },
+en: { page_about_title: "About me" }
+```
+
+**Rules:**
+1. Every visible text needs a `data-key` **and** an entry in both `ar` and `en`.
+2. Keys must be unique in `index.html`. Search before adding.
+3. Text that contains HTML (`<strong>`, `<span class="ltr">`) is inserted with `innerHTML` automatically.
+4. Form placeholders are translated when the field has a `data-key`.
+5. Page metadata keys: `meta_title_index` (title, OG, Twitter) and `meta_desc_index` (description).
+
+**Default language:** English. `<html>` is `lang="en" dir="ltr"` to avoid an Arabic flash. The choice is saved in `localStorage` under `site-lang`.
+
+**Latin words inside Arabic text** must be wrapped in `<span class="ltr">` (e.g. `C#`, `SOLIDWORKS`, `PowerMill`, `AI`), so the word order stays correct.
+
+---
+
+## 4. Current Content (Source of Truth)
+
+### Home
+- Name: `عبدالله محمد حسين` / `Abdullah Mohammed Hussein`.
+- Role line: plastic mold designer and PowerMill programmer, CAD/CAM, PVC molds.
+- Chips: PowerMill, SOLIDWORKS, plastic molds, CAD/CAM.
+- **Stats (6), counting up on scroll:**
+
+| Number | Meaning (AR / EN) |
+|---|---|
+| `2` | years of experience since 2024 / years of experience since 2024 |
+| `200+` | PVC molds designed |
+| `20+` | spare parts produced |
+| `2` | machines designed |
+| `100+` | Excel sheets built |
+| `3` | companies worked with |
+
+Stat numbers must be a number optionally followed by `+`. Anything else will not animate.
+
+### About
+- A long bio in five paragraphs (`about_prose_1` to `about_prose_5`).
+- "How I work" section with four numbered steps (`step_1` to `step_4`).
+- Facts list (name, role, stack, handle, alias, focus).
+- Software listed: SOLIDWORKS, PowerMill, CorelDRAW, Microsoft Office, Blender. Programming: Python and C#.
+- Fields: CAD/CAM manufacturing, AI-powered software development, accounting, information systems.
+
+### Skills
+- Card 01: **SOLIDWORKS** (spare parts, PVC molds).
+- Card 02: **CNC programming with PowerMill**.
+- Card 03: **Software development with AI**. Uses Python and C#, and develops macros for SOLIDWORKS and PowerMill.
+- Card 04 (full width, `.card.wide`): **CAD/CAM**, using SOLIDWORKS, PowerMill, and AI.
+- The Python card was removed. Python and C# are now part of Card 03.
+- A 3-slide slider ("How I work"): precision, clean code, continuous learning. Each slide needs a matching `.dot`.
+
+### Certificates (3 cards, in this order)
+1. **CSWP**, SOLIDWORKS Design Professional, Dassault Systèmes. Issued **7 Nov 2026**. Verification: `cv.virtualtester.com/qr/?b=SLDWRKS&i=C-HB6AKZVFCR`.
+2. **Claude Code in Action**, Anthropic. Certificate No. `6rtow7zr9a87`. No issue date shown on the certificate, so none is shown on the site. Verification: `verify.skilljar.com/c/6rtow7zr9a87`.
+3. **1 Million Prompters**, Dubai Future Foundation and Dubai Centre for AI. No date shown. Verification: `omp.dub.ai/certificate/dG1zKsXuAxrb`.
+
+Never invent a certificate date.
+
+### Projects
+- A "coming soon" block. No real projects are published yet. Do not invent projects.
+
+### Contact
+- WhatsApp: `+20 101 201 2544` (`wa.me/201012012544`).
+- Second number: `+20 111 807 1739` (`wa.me/201118071739`), with call, WhatsApp, and copy buttons.
+- Handle card: `Abdullah191298`. Its button opens a Google search for the handle in a new tab (it does not copy).
+- Social: GitHub, LinkedIn, X, Instagram (all use `abdullah191298`).
+- WhatsApp contact form: builds a prefilled message in `main.js` and opens `wa.me`. No data is sent to any server.
+- FAQ: three native `<details>` items.
+- Pinterest: not yet provided. Do not add a link without the owner's URL.
+
+### Footer
+- Dark footer (`.site-footer`), three columns: **Sections** (links to all sections), **Contact** (both phones and the handle search), **Follow** (LinkedIn, Instagram, GitHub, X).
+- Brand block: handle and a tagline.
+- Bottom bar: copyright line and a **back-to-top** pill (`#home`).
+
+---
+
+## 4.1 A98 Guide Bot and Controls Menu
+
+- A small fixed widget in the bottom-end corner: an up arrow, a circle with the name **A98** (a button), and a down arrow.
+- Up arrow scrolls to the previous section, down arrow scrolls to the next. Each disables at the first and last section.
+- Clicking the **A98 circle** opens a menu beside it with two controls:
+  - **Language:** EN / AR. These buttons use the `lang-btn` class, so `main.js` handles them and keeps the header switch in sync.
+  - **Theme:** Day (نهار) / Night (ليل). Sets `data-theme="dark"` on `<html>` for night, and removes it for day.
+- The menu closes on outside click or Escape.
+- The theme is saved in `localStorage` under `site-theme`. A small inline script in `<head>` applies it before the stylesheet loads, so there is no flash.
+- Current section is the last section whose top is above 40% of the viewport height (`assets/js/bot.js`).
+- Sections are read from `section.section` in DOM order.
+- Translation keys used by the bot: `bot_prev`, `bot_next`, `menu_lang`, `menu_theme`, `theme_day`, `theme_night`.
+- The name "A98" is the only permitted use of "A98" in the project. The owner's handle is still `Abdullah191298`.
+
+### Theme rules (for agents)
+- Day tokens are in `:root`. Night tokens are in `html[data-theme="dark"]`.
+- Inverted blocks (empty state, slides, footer) use `--block-bg`, `--block-fg`, `--block-muted`, `--block-line`. Do not hard-code their colors.
+- Any new color must have a value in both themes, and must be added to `DESIGN.md`.
+
+## 5. Common Tasks (How-To)
+
+### Add a certificate
+1. Copy the image to `assets/img/cert-NAME.png`.
+2. In `#certificates .card-grid`, add an `<article class="card">` with `.card-meta` (next number), `<h2>`, `<p data-key="cert_N_desc">`, `<img class="cert-img">`, optional chips, and a verify button.
+3. Add `cert_N_desc` and `cert_N_verify` to both languages.
+4. Update Section 4 of this file.
+
+### Add a stat
+1. Add a `<li class="stat">` with a `.stat-num` (number with optional `+`) and a `<span class="stat-label" data-key="stat_N_label">`.
+2. Add `stat_N_label` in both languages.
+3. Update Section 4 and `DESIGN.md` if the grid changes.
+
+### Add a skill card
+1. Add an `<article class="card">` inside `#skills .card-grid`. Use `card wide` for a full-width card.
+2. Keep the card numbering sequential.
+
+### Add a slide
+1. Add a `.slide` inside `.slides`.
+2. Add a matching `.dot` inside `.dots`.
+3. Add the title and description keys in both languages.
+
+### Change the footer
+- Columns are in `.footer-cols`, each a `.footer-col`. Keep three columns on desktop (CSS collapses them on smaller screens).
+- Section links must use the same `href="#id"` values as the header tabs.
+
+### Change design
+- Edit `assets/css/styles.css`, following `docs/DESIGN.md`.
+- If you introduce a new color, font weight, radius, or motion value, add it to `DESIGN.md`.
+
+---
+
+## 6. General Editing Rules
+
+1. **Handle:** `Abdullah191298` only. Never `A98`.
+2. **Domain** in OG tags: `https://a98.dev/`. Do not change unless the owner asks.
+3. **Tone:** Arabic follows the site's existing tone. English is simple and direct.
+4. **No invented numbers, dates, certificates, projects, or links.**
+5. **No extra personal details** (birth date, exact location, family) unless the owner asks.
+6. **Keep the code style:** English class names, minimal comments, no frameworks.
+7. **Keep the cleanup rule:** no leftover "A98" (except the bot name, see 4.1), "slipper", "شباشب", or old page files.
+
+---
+
+## 7. Testing Checklist
+
+- [ ] Every header tab and every footer section link jumps to the correct section.
+- [ ] The active header tab changes while scrolling.
+- [ ] EN/AR switch translates everything and updates `dir`.
+- [ ] The chosen language persists after reload.
+- [ ] The six stat numbers count up when the Home section appears.
+- [ ] The slider responds to arrows, dots, and swipe.
+- [ ] The WhatsApp form rejects empty fields.
+- [ ] All certificate images show, and verification links open in a new tab.
+- [ ] Footer back-to-top returns to the top.
+- [ ] Layout works at 1440px, 720px, and 390px.
+- [ ] No `A98` text anywhere.
+
+---
+
+## 8. Warnings
+
+- **Do not delete `data-key` attributes.** This breaks translation.
+- **Do not change script order** in `index.html`.
+- **Do not add `localStorage` or `sessionStorage` to new features** without a reason. The language choice is the only stored value.
+- **The profile photo** must stay a transparent PNG. The circle comes from CSS (`border-radius: 50%`).
+- **Keep `translations.js` valid JavaScript.** After any edit, check the syntax.
+
+---
+
+## 9. Known Issues and Notes
+
+- The contact section has three cards in a two-column grid, which leaves one card alone on the last row. Fix it by making the third card full width, and record the change in `DESIGN.md`.
+- Pinterest link is missing (waiting for the owner's URL).
+- The site has not been tested in a real browser by the agent. Ask the owner for a screenshot if something looks off.
+
+---
+
+## 10. Design Ownership
+
+- The agent may change the visual design when requested.
+- `docs/DESIGN.md` is the design contract. Read it before design work.
+- After any design change, update `DESIGN.md` in the same turn.
+
+---
+
+## 11. Maintenance Rule (Mandatory)
+
+After **every** update to the site, the agent must:
+
+1. Update the relevant section of this file (Sections 2 to 9).
+2. Update `docs/DESIGN.md` if any visual rule changed.
+3. Add a changelog line in Section 12.
+4. Rebuild `web-A98.zip`.
+
+If you skip these steps, the next agent will work from wrong information. Treat the docs as part of the deliverable.
+
+---
+
+## 12. Changelog
+
+- 2026-12-11: Single-page site with anchored sections. Six real stats with counters. Three certificates (CSWP, Claude Code in Action, 1 Million Prompters). Two phone numbers and handle search button. Multi-column footer with back-to-top. Handle changed from `A98` to `Abdullah191298`. "Slipper molds" replaced by "PVC molds". Default language set to English.
+- 2026-12-11: Documentation kept only inside `web-A98/docs/`. Delivery rule added: present only `web-A98.zip`, never separate copies of the docs.
+- 2026-12-11: Python card removed from Skills. Card 03 (AI) now describes Python, C#, and macro development for SOLIDWORKS and PowerMill. Skill cards renumbered 01 to 04.
+- 2026-12-11: Added the A98 guide bot (`assets/js/bot.js`). It shows the current section and has up and down buttons to move between sections. Bot name "A98" is an exception to the handle rule.
+- 2026-12-11: Guide bot simplified to up arrow, name circle "A98", and down arrow. No text. Unused bot text keys removed.
+- 2026-12-11: Bot name circle now opens a menu with language (EN/AR) and theme (Day/Night) controls. Night theme added with `html[data-theme="dark"]` tokens. Theme saved in `localStorage` as `site-theme`.
+- 2026-12-11: Night-mode nav bug fixed: `.tabbar` background used a fixed light color, so it stayed light in night mode. It now uses `color-mix(in srgb, var(--paper) 92%, transparent)`. Rule for agents: never hard-code light colors on structural elements. Use theme tokens. Added a typewriter effect (`enhancements.js`) to `.hero-title`, `.page-title`, `.section-title`, `.hero-copy`, `.page-lead`, and `.section-lead`.
+- 2026-12-11: Typewriter effect changed. Headings (`.hero-title`, `.page-title`, `.section-title`) stay static. Explanatory text types in: `.hero-copy`, `.page-lead`, `.section-lead`, `.prose p`, `.card p`, `.step p`, `.slide p`, `.faq-item p`, `.contact-note`, `.empty-state p`, `.dir-desc`. Rule for agents: do not add the typewriter to headings or labels.
+- 2026-12-11: Typing effect rewritten. Words are wrapped in `span.tw` at load time and fade in at random moments across the whole paragraph, so all lines fill in together and the layout does not jump. Words are kept whole so Arabic stays joined. Do not split text per character (breaks Arabic).
+- 2026-12-11: Typewriter set to character-by-character, line-by-line typing for English and Arabic. Text stays in one text node per block (keeps Arabic joined). Block height is locked while typing. Do not wrap characters or words in spans for this effect.
