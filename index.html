@@ -7,6 +7,7 @@
 <meta name="description" content="الموقع الشخصي لعبدالله محمد حسين (Abdullah191298) — مطوّر برمجيات يعمل بـPython وC# وتطوير الويب ومجال CAD/CAM.">
 <meta name="theme-color" content="#f1eee5">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230d0d0d'/><text x='10' y='42' font-family='monospace' font-size='28' fill='%23ff4f1f'>%3E_</text></svg>">
+<script>try{if(localStorage.getItem("site-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/styles.css">
 <script src="assets/js/translations.js"></script>
 <script src="assets/js/main.js" defer></script>
@@ -268,5 +269,27 @@
   </div>
 </footer>
 </div></div>
+<aside class="bot" id="bot" aria-label="A98">
+  <button class="bot-arrow" type="button" id="bot-up" aria-label="Section above"><span aria-hidden="true">↑</span></button>
+  <button class="bot-avatar" type="button" id="bot-avatar" aria-haspopup="true" aria-expanded="false" aria-controls="bot-menu">A98</button>
+  <button class="bot-arrow" type="button" id="bot-down" aria-label="Section below"><span aria-hidden="true">↓</span></button>
+  <div class="bot-menu" id="bot-menu" hidden>
+    <div class="bot-group">
+      <span class="bot-group-label" data-key="menu_lang">اللغة</span>
+      <div class="bot-seg">
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false">AR</button>
+      </div>
+    </div>
+    <div class="bot-group">
+      <span class="bot-group-label" data-key="menu_theme">الوضع</span>
+      <div class="bot-seg">
+        <button class="bot-theme" type="button" data-theme-set="light" data-key="theme_day">نهار</button>
+        <button class="bot-theme" type="button" data-theme-set="dark" data-key="theme_night">ليل</button>
+      </div>
+    </div>
+  </div>
+</aside>
+<script src="assets/js/bot.js" defer></script>
 </body>
 </html>

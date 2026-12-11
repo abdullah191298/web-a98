@@ -142,6 +142,13 @@ A calm editorial style: light paper background, large heavy headings, rounded ca
 - Form inputs: full `--line` border, 16px radius, `--surface` background. Focus: ink border and a soft 4px ring. Mobile inputs use 16px text.
 - FAQ: `<details>` items in a surface card. The `+` icon is accent and rotates 45 degrees when open.
 
+### Guide Bot (`.bot`, A98)
+- Fixed in the bottom-end corner, 20px from the edges (12px on mobile). Stacked vertically: up arrow, name circle, down arrow.
+- Name circle: 44px (38px on mobile), ink background, paper text "A98" (800, 12px). Hover scales it to 1.06. Open state: accent background.
+- Arrow buttons: 34px circles (30px on mobile), surface background, 1px line border, accent arrow (800, 16px). Hover: ink fill. Disabled: 35% opacity.
+- Menu: opens beside the circle (60px from the end edge). Surface background, 1px line border, 18px radius, 14px padding, two groups (Language, Theme).
+- Segmented control: pill container with a 1px line border. Options are flat pills, active option filled with ink and paper text.
+
 ### Footer (`.site-footer`)
 - Dark block: `--ink` background, paper text, `margin-top: 96px`.
 - Top area: two columns (brand on the left, three link columns on the right, 1fr and 2fr). Desktop only.
@@ -154,6 +161,26 @@ A calm editorial style: light paper background, large heavy headings, rounded ca
   - Up to 480px: link columns become one column.
 
 ---
+
+## 5.1 Theme (Day and Night)
+
+| Token | Day | Night |
+|---|---|---|
+| `--paper` | `#f6f3ec` | `#14130f` |
+| `--paper-2` | `#efeadf` | `#1f1d18` |
+| `--surface` | `#fffdf8` | `#1c1a15` |
+| `--ink` | `#16140f` | `#f3efe6` |
+| `--ink-2` | `#3a372f` | `#d6d0c2` |
+| `--mute` | `#6f6a5e` | `#9d978a` |
+| `--line` | `#dcd6c8` | `#3a372f` |
+| `--accent` | `#b8442a` | `#e4704f` |
+| `--block-bg` (empty state, slides, footer) | `#16140f` (ink) | `#2b2821` |
+| `--block-fg` | `#f6f3ec` | `#f3efe6` |
+| `--block-muted` | `#d9d4c6` | `#cfc9ba` |
+
+- Night is set by `data-theme="dark"` on `<html>`, and `color-scheme: dark` is applied.
+- Inverted blocks use the block tokens, so they stay readable in both themes.
+- Images keep their own colors. The certificate frame stays white.
 
 ## 6. Motion
 
@@ -228,3 +255,6 @@ All motion uses one easing:
 ## 11. Changelog (Design)
 
 - 2026-12-11: Editorial light theme (paper, ink, accent). Single-page layout with anchored sections. Six-number stat grid with counters. Skills cards with one full-width card. Certificate cards with images. Dark multi-column footer with back-to-top pill.
+- 2026-12-11: Added the A98 guide bot panel (fixed bottom-end, section indicator, up and down buttons, collapse toggle).
+- 2026-12-11: Guide bot simplified to a name circle with an arrow above and below. No text.
+- 2026-12-11: Added day and night themes (tokens and inverted block tokens). Bot menu added with language and theme controls.

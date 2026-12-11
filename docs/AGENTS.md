@@ -41,6 +41,7 @@ web-A98/
 ├── assets/
 │   ├── css/styles.css            ← All styling
 │   ├── js/
+│   │   ├── bot.js            ← A98 guide bot (current section, up/down buttons)
 │   │   ├── translations.js       ← All visible text, Arabic (ar) and English (en)
 │   │   ├── main.js               ← Language switch, copy buttons, WhatsApp form, meta titles
 │   │   └── enhancements.js       ← Scroll reveal, counters, slider, active-tab tracking
@@ -60,6 +61,7 @@ web-A98/
 <script src="assets/js/translations.js"></script>   <!-- first -->
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/enhancements.js" defer></script>
+<script src="assets/js/bot.js" defer></script>
 ```
 
 `translations.js` must load before `main.js`, because `main.js` reads the global `translations` object.
@@ -173,6 +175,25 @@ Never invent a certificate date.
 
 ---
 
+## 4.1 A98 Guide Bot and Controls Menu
+
+- A small fixed widget in the bottom-end corner: an up arrow, a circle with the name **A98** (a button), and a down arrow.
+- Up arrow scrolls to the previous section, down arrow scrolls to the next. Each disables at the first and last section.
+- Clicking the **A98 circle** opens a menu beside it with two controls:
+  - **Language:** EN / AR. These buttons use the `lang-btn` class, so `main.js` handles them and keeps the header switch in sync.
+  - **Theme:** Day (نهار) / Night (ليل). Sets `data-theme="dark"` on `<html>` for night, and removes it for day.
+- The menu closes on outside click or Escape.
+- The theme is saved in `localStorage` under `site-theme`. A small inline script in `<head>` applies it before the stylesheet loads, so there is no flash.
+- Current section is the last section whose top is above 40% of the viewport height (`assets/js/bot.js`).
+- Sections are read from `section.section` in DOM order.
+- Translation keys used by the bot: `bot_prev`, `bot_next`, `menu_lang`, `menu_theme`, `theme_day`, `theme_night`.
+- The name "A98" is the only permitted use of "A98" in the project. The owner's handle is still `Abdullah191298`.
+
+### Theme rules (for agents)
+- Day tokens are in `:root`. Night tokens are in `html[data-theme="dark"]`.
+- Inverted blocks (empty state, slides, footer) use `--block-bg`, `--block-fg`, `--block-muted`, `--block-line`. Do not hard-code their colors.
+- Any new color must have a value in both themes, and must be added to `DESIGN.md`.
+
 ## 5. Common Tasks (How-To)
 
 ### Add a certificate
@@ -213,7 +234,7 @@ Never invent a certificate date.
 4. **No invented numbers, dates, certificates, projects, or links.**
 5. **No extra personal details** (birth date, exact location, family) unless the owner asks.
 6. **Keep the code style:** English class names, minimal comments, no frameworks.
-7. **Keep the cleanup rule:** no leftover "A98", "slipper", "شباشب", or old page files.
+7. **Keep the cleanup rule:** no leftover "A98" (except the bot name, see 4.1), "slipper", "شباشب", or old page files.
 
 ---
 
@@ -277,3 +298,6 @@ If you skip these steps, the next agent will work from wrong information. Treat 
 - 2026-12-11: Single-page site with anchored sections. Six real stats with counters. Three certificates (CSWP, Claude Code in Action, 1 Million Prompters). Two phone numbers and handle search button. Multi-column footer with back-to-top. Handle changed from `A98` to `Abdullah191298`. "Slipper molds" replaced by "PVC molds". Default language set to English.
 - 2026-12-11: Documentation kept only inside `web-A98/docs/`. Delivery rule added: present only `web-A98.zip`, never separate copies of the docs.
 - 2026-12-11: Python card removed from Skills. Card 03 (AI) now describes Python, C#, and macro development for SOLIDWORKS and PowerMill. Skill cards renumbered 01 to 04.
+- 2026-12-11: Added the A98 guide bot (`assets/js/bot.js`). It shows the current section and has up and down buttons to move between sections. Bot name "A98" is an exception to the handle rule.
+- 2026-12-11: Guide bot simplified to up arrow, name circle "A98", and down arrow. No text. Unused bot text keys removed.
+- 2026-12-11: Bot name circle now opens a menu with language (EN/AR) and theme (Day/Night) controls. Night theme added with `html[data-theme="dark"]` tokens. Theme saved in `localStorage` as `site-theme`.
