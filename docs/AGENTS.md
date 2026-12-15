@@ -165,13 +165,13 @@ Never invent a certificate date.
 - WhatsApp: `+20 101 201 2544` (`wa.me/201012012544`).
 - Second number: `+20 111 807 1739` (`wa.me/201118071739`), with call, WhatsApp, and copy buttons.
 - Handle card: `Abdullah191298`. Its button opens a Google search for the handle in a new tab (it does not copy).
-- Social: GitHub, LinkedIn, X, Instagram (all use `abdullah191298`).
+- Social: GitHub, LinkedIn, X, Instagram (all use `abdullah191298`), and Facebook (`https://www.facebook.com/CADCAMCREATOR/`).
 - WhatsApp contact form: builds a prefilled message in `main.js` and opens `wa.me`. No data is sent to any server.
 - FAQ: three native `<details>` items.
 - Pinterest: not yet provided. Do not add a link without the owner's URL.
 
 ### Footer
-- Dark footer (`.site-footer`), three columns: **Sections** (links to all sections), **Contact** (both phones and the handle search), **Follow** (LinkedIn, Instagram, GitHub, X).
+- Dark footer (`.site-footer`), three columns: **Sections** (links to all sections), **Contact** (both phones and the handle search), **Follow** (LinkedIn, Instagram, Facebook, GitHub, X).
 - Brand block: handle and a tagline.
 - Bottom bar: copyright line and a **back-to-top** pill (`#home`).
 
@@ -322,3 +322,5 @@ If you skip these steps, the next agent will work from wrong information. Treat 
 - 2026-12-11: Team cards made compact: 3 columns on desktop, 2 on tablet, 1 on phones. Smaller padding, title, and text (scoped under `#team`).
 - 2026-12-11: About section paragraphs type one after another: the `.prose` block is the unit, and each paragraph starts only after the previous one finishes. Other text blocks type on their own.
 - 2026-12-11: About paragraphs stay hidden (`visibility: hidden`, layout kept) from page load until their turn in the sequence. Each one is shown when its typing starts.
+- 2026-12-11: Admin panel and all in-site editing features removed (`admin.html`, `assets/js/admin.js`, `assets/data/overrides.json`). `main.js` renders directly from `translations.js` again.
+- 2026-12-11: Facebook page added to the Contact social links and the footer Follow column: `https://www.facebook.com/CADCAMCREATOR/`.
