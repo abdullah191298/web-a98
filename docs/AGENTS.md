@@ -37,7 +37,9 @@ A personal site for **Abdullah Mohammed Hussein**. Handle: **`Abdullah191298`** 
 
 ```
 web-A98/
-├── index.html                    ← The only page. Contains all sections and the footer.
+├── index.html                    ← The only page. Contains all sections, the footer, and the JSON-LD Person block.
+├── sitemap.xml                   ← Single URL (GitHub Pages address). Update lastmod when content changes.
+├── robots.txt                    ← Allows all and points to sitemap.xml.
 ├── assets/
 │   ├── css/styles.css            ← All styling
 │   ├── js/
@@ -312,3 +314,5 @@ If you skip these steps, the next agent will work from wrong information. Treat 
 - 2026-12-11: Plus sign added to all six home stats (2+, 450+, 150+, 3+, 100+, 3+).
 - 2026-12-11: Plus sign removed from years (2), machines (3), and companies (3). Kept on PVC molds (450+), spare parts (150+), and Excel sheets (100+).
 - 2026-12-11: Developer wording replaced everywhere (visible text, page titles, meta, OG, Twitter): "مطوّر برمجيات" → "مصمم ومبرمج", "Software Developer" → "Designer & Programmer".
+- 2026-12-11: SEO: `sitemap.xml` and `robots.txt` added. JSON-LD `Person` block in `index.html` head (name, job title, knows-about, credentials with dates and verification links, sameAs for all social pages). Keywords meta and description now include PVC molds, PowerMill, CAD CAM Egypt. Canonical and og:url point to https://abdullah191298.github.io/web-a98/. Rule: if the site moves to a custom domain, update BASE in canonical, og:url, sitemap, robots, and the JSON-LD url/image.
+- 2026-12-11: Google understanding improved. One JSON-LD `@graph` in `index.html`: Person (@id `#person`), WebSite, ProfilePage, FAQPage (English Q&A that match the visible English text). Share image `assets/img/og-image.png` (1200x630) used by og:image and twitter:image. og:type is profile. Card titles are h3 (section titles h2, page name h1). Rule: keep the FAQ JSON-LD in sync with the English FAQ text in translations.js.
