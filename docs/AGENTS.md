@@ -119,16 +119,17 @@ en: { page_about_title: "About me" }
 
 ### Home
 - Name: `عبدالله محمد حسين` / `Abdullah Mohammed Hussein`.
-- Role line: plastic mold designer and PowerMill programmer, CAD/CAM, PVC molds.
+- Kicker (role line above the name): "مصمم ومبرمج" / "Designer & Programmer".
+- Description under the name: "مصمم ومبرمج CAD CAM، أعمل في قوالب PVC و قطع الغيار. بحب البرمجة والتعديلات، وبطوّر ملفات الماكروز في PowerMill وSOLIDWORKS."
 - Chips: PowerMill, SOLIDWORKS, plastic molds, CAD/CAM.
 - **Stats (6), counting up on scroll:**
 
 | Number | Meaning (AR / EN) |
 |---|---|
 | `2` | years of experience since 2024 / years of experience since 2024 |
-| `200+` | PVC molds designed |
-| `20+` | spare parts produced |
-| `2` | machines designed |
+| `450+` | PVC molds designed |
+| `150+` | spare parts produced |
+| `3` | machines designed |
 | `100+` | Excel sheets built |
 | `3` | companies worked with |
 
@@ -305,3 +306,9 @@ If you skip these steps, the next agent will work from wrong information. Treat 
 - 2026-12-11: Typewriter effect changed. Headings (`.hero-title`, `.page-title`, `.section-title`) stay static. Explanatory text types in: `.hero-copy`, `.page-lead`, `.section-lead`, `.prose p`, `.card p`, `.step p`, `.slide p`, `.faq-item p`, `.contact-note`, `.empty-state p`, `.dir-desc`. Rule for agents: do not add the typewriter to headings or labels.
 - 2026-12-11: Typing effect rewritten. Words are wrapped in `span.tw` at load time and fade in at random moments across the whole paragraph, so all lines fill in together and the layout does not jump. Words are kept whole so Arabic stays joined. Do not split text per character (breaks Arabic).
 - 2026-12-11: Typewriter set to character-by-character, line-by-line typing for English and Arabic. Text stays in one text node per block (keeps Arabic joined). Block height is locked while typing. Do not wrap characters or words in spans for this effect.
+- 2026-12-11: Home kicker changed to "مصمم ومبرمج" / "Designer & Programmer". Description under the name now opens with "مصمم ومبرمج CAD CAM" / "Designer & programmer".
+- 2026-12-11: Home description rewritten to: "مصمم ومبرمج CAD CAM، أعمل في قوالب PVC و قطع الغيار..." (English text kept in translations.js).
+- 2026-12-11: Stats updated: PVC molds 450, spare parts 150, machines 3.
+- 2026-12-11: Plus sign added to all six home stats (2+, 450+, 150+, 3+, 100+, 3+).
+- 2026-12-11: Plus sign removed from years (2), machines (3), and companies (3). Kept on PVC molds (450+), spare parts (150+), and Excel sheets (100+).
+- 2026-12-11: Developer wording replaced everywhere (visible text, page titles, meta, OG, Twitter): "مطوّر برمجيات" → "مصمم ومبرمج", "Software Developer" → "Designer & Programmer".
