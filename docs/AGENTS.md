@@ -167,13 +167,13 @@ Never invent a certificate date.
 - WhatsApp: `+20 101 201 2544` (`wa.me/201012012544`).
 - Second number: `+20 111 807 1739` (`wa.me/201118071739`), with call, WhatsApp, and copy buttons.
 - Handle card: `Abdullah191298`. Its button opens a Google search for the handle in a new tab (it does not copy).
-- Social: GitHub, LinkedIn, X, Instagram (all use `abdullah191298`).
+- Social: GitHub, LinkedIn, X, Instagram, Pinterest (`pinterest.com/abdullah191298`), and two Facebook pages: personal (`facebook.com/@abdullah191298`, label `fb_personal`) and business (`facebook.com/CADCAMCREATOR/`, label `fb_work`).
 - WhatsApp contact form: builds a prefilled message in `main.js` and opens `wa.me`. No data is sent to any server.
 - FAQ: three native `<details>` items.
 - Pinterest: not yet provided. Do not add a link without the owner's URL.
 
 ### Footer
-- Dark footer (`.site-footer`), three columns: **Sections** (links to all sections), **Contact** (both phones and the handle search), **Follow** (LinkedIn, Instagram, GitHub, X).
+- Dark footer (`.site-footer`), three columns: **Sections** (links to all sections), **Contact** (both phones and the handle search), **Follow** (LinkedIn, Instagram, Facebook personal and business, Pinterest, GitHub, X).
 - Brand block: handle and a tagline.
 - Bottom bar: copyright line and a **back-to-top** pill (`#home`).
 
@@ -324,5 +324,6 @@ If you skip these steps, the next agent will work from wrong information. Treat 
 - 2026-12-11: Team cards made compact: 3 columns on desktop, 2 on tablet, 1 on phones. Smaller padding, title, and text (scoped under `#team`).
 - 2026-12-11: About section paragraphs type one after another: the `.prose` block is the unit, and each paragraph starts only after the previous one finishes. Other text blocks type on their own.
 - 2026-12-11: About paragraphs stay hidden (`visibility: hidden`, layout kept) from page load until their turn in the sequence. Each one is shown when its typing starts.
+- 2026-12-11: Facebook page added to the Contact social links and the footer Follow column: `https://www.facebook.com/CADCAMCREATOR/`.
 - 2026-12-11: SEO: `sitemap.xml` and `robots.txt` added. JSON-LD `Person` block in `index.html` head (name, job title, knows-about, credentials with dates and verification links, sameAs for all social pages). Keywords meta and description now include PVC molds, PowerMill, CAD CAM Egypt. Canonical and og:url point to https://abdullah191298.github.io/web-a98/. Rule: if the site moves to a custom domain, update BASE in canonical, og:url, sitemap, robots, and the JSON-LD url/image.
 - 2026-12-11: Google understanding improved. One JSON-LD `@graph` in `index.html`: Person (@id `#person`), WebSite, ProfilePage, FAQPage (English Q&A that match the visible English text). Share image `assets/img/og-image.png` (1200x630) used by og:image and twitter:image. og:type is profile. Card titles are h3 (section titles h2, page name h1). Rule: keep the FAQ JSON-LD in sync with the English FAQ text in translations.js.
