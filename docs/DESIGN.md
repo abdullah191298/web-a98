@@ -263,3 +263,5 @@ All motion uses one easing:
 - 2026-12-11: Typewriter limited to explanatory text. Headings stay static.
 - 2026-12-11: Long paragraphs now fill in word by word across all lines at once (no line-by-line typing). Layout is reserved.
 - 2026-12-11: Typewriter now types character by character, line by line, in reading order, for English and Arabic. The next line starts only after the previous one is complete.
+- 2026-12-11: Team section uses the same structure as Skills and Certificates (page-body header, two-column card grid).
+- 2026-12-11: Team cards are compact (scoped under `#team`): 18px padding, 1.05rem title, 0.82rem text, 3 columns desktop / 2 tablet / 1 phone.

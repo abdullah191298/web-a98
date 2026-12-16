@@ -165,4 +165,18 @@
     }, { threshold: 0.3 });
     typeTargets.forEach(function (el) { tio.observe(el); });
   }
+  /* Team filter */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var teamCards = document.querySelectorAll("#team .card");
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-filter");
+      filterBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      teamCards.forEach(function (card) {
+        var cats = (card.getAttribute("data-cats") || "").split(" ");
+        card.hidden = !(f === "all" || cats.indexOf(f) !== -1);
+      });
+    });
+  });
+
 })();

@@ -340,3 +340,19 @@ html[data-theme="dark"]{
 /* ---------- typewriter text ---------- */
 .typing::after{content:"";display:inline-block;width:.07em;height:.9em;margin-inline-start:.08em;background:var(--accent);vertical-align:-.08em;animation:caret 1s steps(1) infinite}
 @keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+/* ---------- team filter ---------- */
+.team-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filter-btn{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 .88rem var(--sans);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.filter-btn:hover{border-color:var(--ink);color:var(--ink)}
+.filter-btn.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* ---------- compact team cards ---------- */
+#team .card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+#team .card{padding:18px 18px 20px;border-radius:16px}
+#team .card-meta{font-size:11px}
+#team .card-meta .idx{font-size:12px}
+#team .card h3{margin-top:14px;font-size:1.05rem;line-height:1.35}
+#team .card p{margin-top:6px;font-size:.82rem;line-height:1.7}
+@media (max-width:900px){#team .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){#team .card-grid{grid-template-columns:1fr}}

@@ -79,7 +79,8 @@ web-A98/
 | Skills (cards, slider) | `skills` | 03 | yes |
 | Projects (coming-soon block) | `projects` | 04 | yes |
 | Certificates (3 cards) | `certificates` | 05 | yes |
-| Contact (phones, handle, form, FAQ) | `contact` | 06 | yes |
+| Team (seven members: name and role, intro text) | `team` | 06 | yes |
+| Contact (phones, handle, form, FAQ) | `contact` | 07 | yes |
 
 **Rules:**
 - Every section is `<section id="…" class="section">`.
@@ -313,6 +314,13 @@ If you skip these steps, the next agent will work from wrong information. Treat 
 - 2026-12-11: Stats updated: PVC molds 450, spare parts 150, machines 3.
 - 2026-12-11: Plus sign added to all six home stats (2+, 450+, 150+, 3+, 100+, 3+).
 - 2026-12-11: Plus sign removed from years (2), machines (3), and companies (3). Kept on PVC molds (450+), spare parts (150+), and Excel sheets (100+).
+- 2026-12-11: Added "Team" section (`id="team"`, tab 07, footer link) after Contact. Six cards: name and role only. Phone numbers not added yet.
+- 2026-12-11: Added sixth team member: محمد عطيه / Mohamed Attia, مبرمج ومشغل CNC / Programmer & CNC operator.
 - 2026-12-11: Developer wording replaced everywhere (visible text, page titles, meta, OG, Twitter): "مطوّر برمجيات" → "مصمم ومبرمج", "Software Developer" → "Designer & Programmer".
+- 2026-12-11: Team section aligned with other sections: same header structure (`.page-body`), two-column card grid (`.card-grid.cols-2`), same section spacing and divider. All team keys verified in both `ar` and `en`.
+- 2026-12-11: Team section moved inside `<main class="terminal">` (it was placed after `</main>`, so it lost the page's side padding). Rule: every content section must sit inside `<main>`; only the header, the footer, and the guide bot sit outside it.
+- 2026-12-11: Team section moved before Contact (tabs and footer updated: Team 06, Contact 07). Team intro text added. Seventh member added: أحمد السباعي / Ahmed El-Sebaie (مهندس جودة وللإلكترونيات / Quality & electronics engineer).
+- 2026-12-11: Team filter added (الكل، شركات، مهندسين، فنيين، مصممين، مبرمجين). Each team card has `data-cats` (space-separated: companies, engineers, technicians, designers, programmers). Filter logic in `enhancements.js`; buttons use `.filter-btn`. Keep `data-cats` on every new team card.
+- 2026-12-11: Team cards made compact: 3 columns on desktop, 2 on tablet, 1 on phones. Smaller padding, title, and text (scoped under `#team`).
 - 2026-12-11: SEO: `sitemap.xml` and `robots.txt` added. JSON-LD `Person` block in `index.html` head (name, job title, knows-about, credentials with dates and verification links, sameAs for all social pages). Keywords meta and description now include PVC molds, PowerMill, CAD CAM Egypt. Canonical and og:url point to https://abdullah191298.github.io/web-a98/. Rule: if the site moves to a custom domain, update BASE in canonical, og:url, sitemap, robots, and the JSON-LD url/image.
 - 2026-12-11: Google understanding improved. One JSON-LD `@graph` in `index.html`: Person (@id `#person`), WebSite, ProfilePage, FAQPage (English Q&A that match the visible English text). Share image `assets/img/og-image.png` (1200x630) used by og:image and twitter:image. og:type is profile. Card titles are h3 (section titles h2, page name h1). Rule: keep the FAQ JSON-LD in sync with the English FAQ text in translations.js.
