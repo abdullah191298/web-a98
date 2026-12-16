@@ -155,8 +155,8 @@ Stat numbers must be a number optionally followed by `+`. Anything else will not
 
 ### Certificates (3 cards, in this order)
 1. **CSWP**, SOLIDWORKS Design Professional, Dassault Systèmes. Issued **7 Nov 2026**. Verification: `cv.virtualtester.com/qr/?b=SLDWRKS&i=C-HB6AKZVFCR`.
-2. **Claude Code in Action**, Anthropic. Certificate No. `6rtow7zr9a87`. No issue date shown on the certificate, so none is shown on the site. Verification: `verify.skilljar.com/c/6rtow7zr9a87`.
-3. **1 Million Prompters**, Dubai Future Foundation and Dubai Centre for AI. No date shown. Verification: `omp.dub.ai/certificate/dG1zKsXuAxrb`.
+2. **Claude Code in Action**, Anthropic. Certificate No. `6rtow7zr9a87`. Received **31 May 2026** (`cert_2_date`). Verification: `verify.skilljar.com/c/6rtow7zr9a87`.
+3. **1 Million Prompters**, Dubai Future Foundation and Dubai Centre for AI. Issued **20 April 2026** (`cert_3_date`). Verification: `omp.dub.ai/certificate/dG1zKsXuAxrb`.
 
 Never invent a certificate date.
 
@@ -325,5 +325,6 @@ If you skip these steps, the next agent will work from wrong information. Treat 
 - 2026-12-11: About section paragraphs type one after another: the `.prose` block is the unit, and each paragraph starts only after the previous one finishes. Other text blocks type on their own.
 - 2026-12-11: About paragraphs stay hidden (`visibility: hidden`, layout kept) from page load until their turn in the sequence. Each one is shown when its typing starts.
 - 2026-12-11: Facebook page added to the Contact social links and the footer Follow column: `https://www.facebook.com/CADCAMCREATOR/`.
+- 2026-12-11: Pinterest added (contact and footer). Facebook split into personal and business pages. Certificate dates added: Claude Code in Action received 31 May 2026, 1 Million Prompters issued 20 April 2026.
 - 2026-12-11: SEO: `sitemap.xml` and `robots.txt` added. JSON-LD `Person` block in `index.html` head (name, job title, knows-about, credentials with dates and verification links, sameAs for all social pages). Keywords meta and description now include PVC molds, PowerMill, CAD CAM Egypt. Canonical and og:url point to https://abdullah191298.github.io/web-a98/. Rule: if the site moves to a custom domain, update BASE in canonical, og:url, sitemap, robots, and the JSON-LD url/image.
 - 2026-12-11: Google understanding improved. One JSON-LD `@graph` in `index.html`: Person (@id `#person`), WebSite, ProfilePage, FAQPage (English Q&A that match the visible English text). Share image `assets/img/og-image.png` (1200x630) used by og:image and twitter:image. og:type is profile. Card titles are h3 (section titles h2, page name h1). Rule: keep the FAQ JSON-LD in sync with the English FAQ text in translations.js.
