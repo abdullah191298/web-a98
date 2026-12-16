@@ -105,8 +105,9 @@
      only after the previous line is complete. The full text is kept in one text
      node per block, so Arabic letters stay joined. The block's height is locked
      while typing, so the page does not jump. */
-  var typeTargets = document.querySelectorAll(".hero-copy,.page-lead,.section-lead,.prose p,.card p,.step p,.slide p,.faq-item p,.contact-note,.empty-state p,.dir-desc");
-  function typeElement(el) {
+  var typeTargets = document.querySelectorAll(".hero-copy,.page-lead,.section-lead,.prose,.card p,.step p,.slide p,.faq-item p,.contact-note,.empty-state p,.dir-desc");
+  function typeElement(el, done) {
+    el.style.visibility = "";
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
     var nodes = [];
     while (walker.nextNode()) {
@@ -151,20 +152,34 @@
         nodes.forEach(function (n, i) { n.nodeValue = texts[i]; });
         el.classList.remove("typing");
         el.style.minHeight = "";
+        if (done) done();
       }
     }
     requestAnimationFrame(frame);
   }
   if (!reduce && "IntersectionObserver" in window) {
+    /* Hide the About paragraphs until their turn comes (layout space is kept) */
+    document.querySelectorAll(".prose p").forEach(function (p) { p.style.visibility = "hidden"; });
     var tio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         tio.unobserve(en.target);
-        typeElement(en.target);
+        if (en.target.classList.contains("prose")) {
+          /* Paragraph by paragraph: the next one starts only after the previous one finishes */
+          var paras = Array.prototype.slice.call(en.target.querySelectorAll("p"));
+          var nextPara = function (i) {
+            if (i >= paras.length) return;
+            typeElement(paras[i], function () { nextPara(i + 1); });
+          };
+          nextPara(0);
+        } else {
+          typeElement(en.target);
+        }
       });
     }, { threshold: 0.3 });
     typeTargets.forEach(function (el) { tio.observe(el); });
   }
+
   /* Team filter */
   var filterBtns = document.querySelectorAll(".filter-btn");
   var teamCards = document.querySelectorAll("#team .card");
