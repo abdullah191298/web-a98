@@ -265,3 +265,5 @@ All motion uses one easing:
 - 2026-12-11: Typewriter now types character by character, line by line, in reading order, for English and Arabic. The next line starts only after the previous one is complete.
 - 2026-12-11: Team section uses the same structure as Skills and Certificates (page-body header, two-column card grid).
 - 2026-12-11: Team cards are compact (scoped under `#team`): 18px padding, 1.05rem title, 0.82rem text, 3 columns desktop / 2 tablet / 1 phone.
+- 2026-12-20: Glass layer added (same colors). Cards, stats, steps, FAQ, team/contact cards, chips, filter buttons, bot panel and controls use a frosted fill (`--glass-fill`, 56% paper tint, blur 18px). Light colour blobs (accent tints) sit behind the page. Footer and tab bar are frosted. Night theme has its own glass tokens. Colours and fonts did not change.
+

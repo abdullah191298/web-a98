@@ -366,3 +366,69 @@ html[data-theme="dark"]{
 }
 
 
+/* ---------- glass layer (same colors, frosted surfaces) ---------- */
+:root{
+  --glass-fill: rgba(255,253,248,.56);
+  --glass-fill-strong: rgba(255,253,248,.72);
+  --glass-border: rgba(255,255,255,.62);
+  --glass-shadow: 0 24px 60px -30px rgba(22,20,15,.28), inset 0 1px 0 rgba(255,255,255,.55);
+  --glass-blur: blur(18px) saturate(140%);
+}
+html[data-theme="dark"]{
+  --glass-fill: rgba(28,26,21,.55);
+  --glass-fill-strong: rgba(28,26,21,.72);
+  --glass-border: rgba(255,255,255,.12);
+  --glass-shadow: 0 24px 60px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* soft colour light behind the glass, using the current accent and paper tones */
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(40vmax 40vmax at 12% 18%, rgba(184,68,42,.22), transparent 60%),
+    radial-gradient(38vmax 38vmax at 88% 30%, rgba(184,68,42,.14), transparent 60%),
+    radial-gradient(44vmax 44vmax at 70% 95%, rgba(22,20,15,.10), transparent 60%),
+    var(--paper);
+  filter: blur(8px);
+}
+html[data-theme="dark"] body::before{
+  background:
+    radial-gradient(40vmax 40vmax at 12% 18%, rgba(228,112,79,.20), transparent 60%),
+    radial-gradient(38vmax 38vmax at 88% 30%, rgba(228,112,79,.12), transparent 60%),
+    var(--paper);
+}
+
+/* glass panels */
+.card,.dir-item,.stat,.step,.faq-item,.contact-card,.empty-state,.slide,.bot-menu,.fact,.bot-arrow,.team-filters .filter-btn,.chip,.tag{
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.card:hover,.dir-item:hover,.stat:hover{background: var(--glass-fill-strong)}
+.empty-state{background: rgba(22,20,15,.78)}
+html[data-theme="dark"] .empty-state{background: rgba(43,40,33,.78)}
+.slide{background: rgba(22,20,15,.80)}
+html[data-theme="dark"] .slide{background: rgba(43,40,33,.80)}
+
+/* the bot name circle keeps its solid ink colour */
+.bot-avatar{background:var(--ink)!important;color:var(--paper)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* glass controls */
+.lang-switcher,.seg,.bot-seg,.filter-btn,.btn{
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.btn-primary{background: rgba(22,20,15,.88)}
+html[data-theme="dark"] .btn-primary{background: rgba(243,239,230,.9)}
+
+/* frosted header and footer */
+.tabbar{background: color-mix(in srgb, var(--paper) 62%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-bottom-color: var(--glass-border)}
+.site-footer{background: rgba(22,20,15,.80)!important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-radius: 28px 28px 0 0}
+html[data-theme="dark"] .site-footer{background: rgba(10,9,7,.82)!important}
