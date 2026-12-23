@@ -3,7 +3,7 @@ if(t&&a&&t.scrollWidth>t.clientWidth)a.scrollIntoView({block:"nearest",inline:"c
 const c=document.querySelector(".copy-status");let l;
 function s(m,e=!1){if(!c)return;clearTimeout(l);c.textContent=m;c.classList.toggle("error",e);l=setTimeout(()=>{c.textContent="";c.classList.remove("error")},4e3)}
 async function cp(v){if(navigator.clipboard&&window.isSecureContext)try{await navigator.clipboard.writeText(v);return!0}catch{}const x=document.createElement("textarea");x.value=v;x.setAttribute("readonly","");x.style.position="fixed";x.style.top="0";x.style.opacity="0";document.body.appendChild(x);x.select();x.setSelectionRange(0,x.value.length);let o=!1;try{o=document.execCommand("copy")}finally{x.remove()}return o}
-let p="en";
+let p=document.documentElement.getAttribute("data-force-lang")||(function(){try{const saved=localStorage.getItem("site-lang");return saved==="ar"||saved==="en"?saved:"en"}catch(e){return"en"}})();
 const he=document.documentElement;
 function updateUI(k){
   try{
@@ -25,7 +25,7 @@ function updateUI(k){
       btn.classList.toggle("active",isActive);
       btn.textContent=translations[k]&&translations[k][`lang_${btn.dataset.lang}`]?translations[k][`lang_${btn.dataset.lang}`]:btn.dataset.lang.toUpperCase();
     });
-    localStorage.setItem("site-lang",k);
+    if(!he.getAttribute("data-force-lang"))localStorage.setItem("site-lang",k);
     const titleEl=document.querySelector("title");
     const metaKeys=["description","og:title","og:description","twitter:title","twitter:description"];
     metaKeys.forEach(mk=>{
