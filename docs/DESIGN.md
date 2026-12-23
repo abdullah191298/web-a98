@@ -1,265 +1,191 @@
-# DESIGN.md — Design Guide
+# DESIGN.md — Design Guide (current)
 
-This is the design contract for the site. The source of truth for exact values is `assets/css/styles.css`. If the two disagree, fix this file to match the CSS (or the CSS to match this file, if the change was unintended).
+This is the design contract. Exact values live in `assets/css/styles.css`. If this file and the CSS disagree, fix this file to match the CSS (or fix the CSS if the change was a mistake).
 
-**Agents may change the design when requested.** After any visual change, update this file in the same turn (see `AGENTS.md`, Section 11).
+Agents may change the design when asked. Any visual change must update this file in the same turn, and must pass the desktop and phone check (`docs/AGENTS.md`, Section 10).
 
 ---
 
 ## 1. Concept
 
-A calm editorial style: light paper background, large heavy headings, rounded cards, one accent color used sparingly, and a dark footer to close the page. Visitors should feel calm and professional, not overwhelmed.
+Calm editorial style with a frosted-glass layer. Light paper background, large heavy headings, rounded panels, one burnt-orange accent used sparingly, and a dark frosted footer. A night theme is available. Visitors should feel calm and professional, not overwhelmed.
 
-**Principles:**
-- **Generous spacing.** Wide margins, nothing crowded.
-- **Clear contrast.** Dark text on light paper. Color is used for details.
-- **One accent.** Burnt orange (`--accent`) for numbers, hover, and emphasis. Never a large background for long text.
-- **Light motion.** Gentle fade-in, card lift, counters. Nothing that distracts.
-- **One page.** Sections are separated by thin rules and generous space. Navigation jumps within the page.
-
----
-
-## 2. Colors
-
-| Token | Value | Usage |
-|---|---|---|
-| `--paper` | `#f6f3ec` | Main page background |
-| `--paper-2` | `#efeadf` | Secondary background (arrow circle, hover) |
-| `--surface` | `#fffdf8` | Card and input backgrounds |
-| `--ink` | `#16140f` | Primary text, primary buttons, dark slides, footer background |
-| `--ink-2` | `#3a372f` | Secondary text (paragraphs) |
-| `--mute` | `#6f6a5e` | Light text and labels |
-| `--line` | `#dcd6c8` | Borders and dividers |
-| `--accent` | `#b8442a` | Numbers, hover, underline, footer headings |
-
-**Rules:**
-- Ink for text, primary buttons, dark slides, and the footer.
-- Accent for small numbers (`01`, `02`), the active tab underline, button hover, FAQ `+` icon, and footer column headings. Do not use it as a background for long text.
-- Text on dark backgrounds uses `#d9d4c6` (secondary) or the paper color (primary). Not pure white.
-- Footer link opacity: `0.85`, full on hover.
+Principles:
+- Generous spacing. Nothing crowded.
+- Clear contrast. Dark text on light paper. Colour is for details.
+- One accent. Burnt orange for numbers, hover, underlines, and highlights. Never a large background for long text.
+- Frosted panels over a soft colour light. Blur helps the layers read, so text must always meet contrast on the panel colour.
+- Light motion. Fade-in, card lift, counters, and typing for explanatory text. Nothing that distracts.
 
 ---
 
-## 3. Typography
+## 2. Colours
 
-**One typeface: Cairo** (Google Fonts), weights 400 to 800. Supports Arabic and Latin.
+| Token | Day | Night | Use |
+|---|---|---|---|
+| `--paper` | `#f6f3ec` | `#14130f` | page background |
+| `--paper-2` | `#efeadf` | `#1f1d18` | secondary background (arrow circles, hover) |
+| `--surface` | `#fffdf8` | `#1c1a15` | cards, inputs, menus |
+| `--ink` | `#16140f` | `#f3efe6` | primary text, primary buttons, bot circle |
+| `--ink-2` | `#3a372f` | `#d6d0c2` | paragraph text |
+| `--mute` | `#6f6a5e` | `#9d978a` | labels, meta text |
+| `--line` | `#dcd6c8` | `#3a372f` | borders and dividers |
+| `--accent` | `#b8442a` | `#e4704f` | numbers, hover, underline, highlights |
+| `--block-bg` | `#16140f` | `#2b2821` | inverted blocks (empty state, slides, footer) |
+| `--block-fg` | `#f6f3ec` | `#f3efe6` | text on inverted blocks |
+| `--block-muted` | `#d9d4c6` | `#cfc9ba` | secondary text on inverted blocks |
+| `--block-line` | `rgba(246,243,236,.35)` | `rgba(243,239,230,.25)` | lines on inverted blocks |
+
+Rules:
+- Ink for text and primary buttons. Accent for small numbers (`01`, `02`), the active tab underline, and button hover.
+- Text on dark or inverted blocks uses the block tokens, never plain white.
+- Do not hard-code light colours on structural elements. Use tokens.
+
+---
+
+## 3. Glass Layer
+
+Tokens (day / night):
+- `--glass-fill`: `rgba(255,253,248,.56)` / `rgba(28,26,21,.55)`
+- `--glass-fill-strong` (hover): `rgba(255,253,248,.72)` / `rgba(28,26,21,.72)`
+- `--glass-border`: `rgba(255,255,255,.62)` / `rgba(255,255,255,.12)`
+- `--glass-blur`: `blur(18px) saturate(140%)`
+- `--glass-shadow`: soft shadow plus a thin top highlight
+
+Applied to: cards (`.card`), directory tiles (`.dir-item`), stats (`.stat`), steps (`.step`), FAQ items, contact cards, the empty-state panel, slides, the bot menu, chips, tags, filter buttons, the language switch, primary and default buttons, the tab bar (frosted at 62% paper), and the footer (frosted dark).
+
+Background: a soft colour light behind the page (accent tints at the top-left and right, and a faint warm tint at the bottom).
+
+The bot's name circle stays solid ink (no glass).
+
+---
+
+## 4. Typography
+
+One typeface: **Cairo** (Google Fonts), weights 400–800. Supports Arabic and Latin.
 
 | Use | Weight | Size |
 |---|---|---|
-| Name (Hero) | 800 | `clamp(3.2rem, 9.5vw, 8rem)`, `letter-spacing: -0.04em` |
+| Name (hero) | 800 | `clamp(3.2rem, 9.5vw, 8rem)`, letter-spacing `-0.04em` |
 | Page or section title (`h2.page-title`) | 800 | `clamp(2.8rem, 8vw, 6.5rem)` |
 | Subsection title (`.section-title`) | 800 | `clamp(1.8rem, 4vw, 2.6rem)` |
-| Card title | 800 | `1.6rem` |
-| Lead paragraph | 400 | `clamp(1.05rem, 1.5vw, 1.25rem)`, line-height 1.9 |
-| Body text | 400 | `1rem` to `1.05rem`, line-height 1.8 to 2 |
-| Small labels, card meta | 600 | `0.85rem` to `0.95rem` |
-| Counter numbers (`.stat-num`) | 800 | `clamp(2.6rem, 5vw, 3.6rem)` |
-| Footer headings | 700 | `0.8rem`, uppercase, letter-spacing `0.08em`, accent color |
+| Card title (`h3`) | 800 | `1.6rem` |
+| Lead | 400 | `clamp(1.05rem, 1.5vw, 1.25rem)`, line-height 1.9 |
+| Body | 400 | `1rem`–`1.05rem`, line-height 1.8–2 |
+| Labels and card meta | 600 | `0.85rem`–`0.95rem` |
+| Counter numbers | 800 | `clamp(2.6rem, 5vw, 3.6rem)` |
+| Footer headings | 700 | `0.8rem`, uppercase, letter-spacing `0.08em`, accent |
+| Phone lines | 600 | `1.05rem`, nowrap, left to right |
 
-**Rules:**
-- Large headings use slightly negative letter-spacing.
-- Never use a weight above 800.
-- Never use a second typeface.
+Rules: no weight above 800; no second typeface; headings may use slight negative letter-spacing.
 
 ---
 
-## 4. Shape and Spacing
+## 5. Shape and Spacing
 
-- **Border radius:**
-  - Cards, stats, steps: `20px`
-  - Large blocks (empty state, slide): `24px`
-  - Buttons, pills, tabs, to-top button: `999px`
-  - Inputs: `16px`
-  - Certificate images: `14px`
-  - Profile photo: `50%`
-- **Borders:** `1px solid var(--line)`. Thicker only on focus.
-- **Shadows:** soft and wide, only on card hover. Example: `0 18px 40px -22px rgba(22,20,15,.35)`.
-- **Section separators:** `1px solid var(--line)` top border, `72px` margin above, `72px` padding below. The Home section has no separator.
-- **Max widths:** 680px paragraphs, 820px empty state and FAQ, 960px contact and cards, 1000 to 1100px hero, 1100px skills grid.
-- **Footer padding:** `64px` top, `24px` bottom bar, horizontal `clamp(20px, 5vw, 64px)`.
+- Radius: cards, stats, steps, team and contact cards 20px; large blocks 24px; buttons, pills, tabs, to-top button 999px; inputs 16px; certificate images 14px; profile photo 50%.
+- Borders: `1px solid var(--line)`. Thicker only for focus.
+- Section separators: `1px` top line, 72px margin above and padding below. The Home section has none.
+- Max widths: paragraphs 680px; empty state and FAQ 820px; contact and cards 960px; skills grid 960–1100px; hero 1000–1100px.
+- Horizontal padding everywhere: `clamp(20px, 5vw, 64px)`.
 
 ---
 
-## 5. Components
+## 6. Components
 
-### Header (`.titlebar`)
-- 72px tall (64px on mobile).
-- Handle (`Abdullah191298`) on the left, weight 800, 20px.
-- Language switch on the right: a pill with a thin border. The active button is filled with `--ink`.
+**Header (`.titlebar`)** — 72px (64px on phones). Handle on the left (800, 20px). EN/AR switch on the right (pill with two buttons; active is ink-filled).
 
-### Tabs (`.tabbar`)
-- Sticky bar, slightly transparent background, light blur, 56px tall (50px on mobile).
-- Normal tab: `--mute`. Hover: `--ink`, with an underline that grows from the side.
-- Active tab (set by scroll tracking): `--ink`, weight 700, the number turns `--accent`, underline fully visible.
-- A small number (`01` to `06`) before each label.
-- Anchors scroll below the sticky bar (`scroll-margin-top: 90px`).
+**Tabs (`.tabbar`)** — sticky, 56px (50px on phones), frosted. Normal tab in `--mute`; hover in ink with an underline that grows; active tab in ink, weight 700, number in accent, full underline. Numbers 01–07 before each label.
 
-### Sections (`.section`)
-- Each section is a full block with a thin top rule (except Home) and 72px spacing.
-- Titles: `h2.page-title` (large) or `.section-title` (medium).
+**Guide bot (`.bot`)** — fixed bottom-end. Desktop: up arrow, ink name circle "A98" (44px), down arrow (34px circles, glass). Phones: a compact frosted pill at the bottom centre. The menu opens beside the circle with Language and Theme segmented controls.
 
-### Hero (Home)
-- Kicker row: role line and the `alias` pill.
-- Large name, then a paragraph with a highlighted strong word (soft accent underline).
-- Chips: outlined pills.
-- Profile photo: 300px circle at the top right on screens wider than 1100px. 260px centered on smaller screens. 200px on mobile.
+**Hero** — kicker line, large name, description with a soft accent highlight on the strong word, outlined chips, and the 300px profile photo at the top right above 1100px (centred below, 200px on phones).
 
-### Directory tiles (`.dir-item`)
-- Four tiles in a two-column grid. Each has a name, a description, and a round arrow icon.
-- Hover: lift 4px, border turns `--ink`, arrow icon turns dark and rotates.
+**Directory tiles (`.dir-item`)** — two columns, glass, round arrow button, hover lifts and the arrow rotates.
 
-### Stats (`.stats` and `.stat`)
-- Six stat cards in a three-column grid (two rows). One column on mobile.
-- Number: 800, large. Label below: 500, `--mute`.
-- Numbers count up from zero when the Home section enters view (1.6s, ease-out cubic).
+**Stats (`.stats`)** — three columns (two rows for six stats), one column on phones. Number 800 with accent-free ink; label 500 in `--mute`.
 
-### Cards (`.card`, `.contact-card`)
-- `--surface` background, thin border, 20px radius.
-- Hover: lift 4px, soft shadow.
-- `.card-meta`: label on the left, number on the right in accent.
-- `.card.wide`: spans both columns of the skills grid.
-- Certificate cards add `.cert-img` (full width, 14px radius) and a date line (`.cert-date`).
+**Cards (`.card`)** — glass panel, 34px padding, `.card-meta` row (label on the left, accent number on the right), `h3` title, description, optional chips or image.
+- Skills grid: two columns; the CAD/CAM card is full width (`.card.wide`).
+- Certificates: three columns on desktop (`.card-grid`), one column below 900px. Each card has an image, a date line, and a "Verify certificate" button where a link exists.
+- Team: compact cards (18px padding, 1.05rem title, 0.82rem text), three columns desktop, two tablet, one phone. Filter buttons above the grid.
+- Languages: two matching cards under Skills.
+- Qualifications: two cards inside About.
 
-### Steps (`.steps` and `.step`)
-- Four columns desktop, two columns at 900px, one column on mobile.
-- Number in accent, title 800 at 1.2rem.
+**Steps (`.steps`)** — four columns, two at 900px, one on phones. Number in accent.
 
-### Slider (`.slider`)
-- Slides have an `--ink` background, paper text, 24px radius, 40px padding.
-- Round controls (52px) on each side, dots (10px) in the middle. Active dot grows and turns ink.
-- Slides fade up when changed. Auto-advance every 6 seconds. Swipe supported on touch screens.
+**Slider (`.slider`)** — slides on `--block-bg` with 24px radius; round controls (52px); dots (10px), active dot grows and turns ink.
 
-### Buttons (`.btn`)
-- Pill (`999px`), `1px solid var(--ink)`.
-- Hover: an accent layer slides up from below, the button lifts 2px, and text turns paper.
-- `.btn-primary`: ink background, paper text. Hover turns accent.
-- Inside the dark empty state: paper border and text.
+**Empty state (projects)** — inverted block with an accent kicker. Text on `--block-muted`.
 
-### Contact
-- Contact grid: two columns (see Known Issues in AGENTS.md about the third card).
-- Phone and handle values use `.contact-value` with a 2px accent underline. Hover fills with accent.
-- Social links: pill buttons with a thin border.
-- Form inputs: full `--line` border, 16px radius, `--surface` background. Focus: ink border and a soft 4px ring. Mobile inputs use 16px text.
-- FAQ: `<details>` items in a surface card. The `+` icon is accent and rotates 45 degrees when open.
+**FAQ (`details.faq-item`)** — glass panels; the `+` marker is accent and rotates 45° when open. Ten items.
 
-### Guide Bot (`.bot`, A98)
-- Fixed in the bottom-end corner, 20px from the edges (12px on mobile). Stacked vertically: up arrow, name circle, down arrow.
-- Name circle: 44px (38px on mobile), ink background, paper text "A98" (800, 12px). Hover scales it to 1.06. Open state: accent background.
-- Arrow buttons: 34px circles (30px on mobile), surface background, 1px line border, accent arrow (800, 16px). Hover: ink fill. Disabled: 35% opacity.
-- Menu: opens beside the circle (60px from the end edge). Surface background, 1px line border, 18px radius, 14px padding, two groups (Language, Theme).
-- Segmented control: pill container with a 1px line border. Options are flat pills, active option filled with ink and paper text.
+**Phone lines (`.phone-lines`)** — the contact answer's two numbers in a left-to-right flex row, 600 weight, ink, nowrap. Numbers are never placed inline in Arabic sentences.
 
-### Footer (`.site-footer`)
-- Dark block: `--ink` background, paper text, `margin-top: 96px`.
-- Top area: two columns (brand on the left, three link columns on the right, 1fr and 2fr). Desktop only.
-- Brand block: handle (800, 1.6rem) and a tagline in `#d9d4c6`.
-- Link columns: accent uppercase headings. Links are paper with 0.85 opacity, full on hover in accent.
-- Bottom bar: thin top rule (14% paper), copyright on the left, and a **back-to-top pill** (`.to-top`) on the right. Hover fills with accent and turns text ink.
-- Responsive:
-  - Up to 900px: brand and columns stack in one column.
-  - Up to 720px: link columns become two columns. The bottom bar stacks with the to-top button first.
-  - Up to 480px: link columns become one column.
+**Contact** — phone cards and the handle card (`.contact-value` with a 2px accent underline), social pills, and the WhatsApp form. Inputs have a full line border, 16px radius, surface fill, ink focus ring, and 16px text on phones (prevents zoom on iOS).
+
+**Footer (`.site-footer`)** — dark frosted block with 28px top corners, three link columns (accent headings), a thin rule, copyright, and a pill "back to top" button.
 
 ---
 
-## 5.1 Theme (Day and Night)
+## 7. Motion
 
-| Token | Day | Night |
+One easing for everything: `cubic-bezier(.2, .7, .2, 1)`.
+
+| Motion | Duration | Use |
 |---|---|---|
-| `--paper` | `#f6f3ec` | `#14130f` |
-| `--paper-2` | `#efeadf` | `#1f1d18` |
-| `--surface` | `#fffdf8` | `#1c1a15` |
-| `--ink` | `#16140f` | `#f3efe6` |
-| `--ink-2` | `#3a372f` | `#d6d0c2` |
-| `--mute` | `#6f6a5e` | `#9d978a` |
-| `--line` | `#dcd6c8` | `#3a372f` |
-| `--accent` | `#b8442a` | `#e4704f` |
-| `--block-bg` (empty state, slides, footer) | `#16140f` (ink) | `#2b2821` |
-| `--block-fg` | `#f6f3ec` | `#f3efe6` |
-| `--block-muted` | `#d9d4c6` | `#cfc9ba` |
+| Fade and rise on scroll | 0.9s | elements entering the view |
+| Card lift | 0.5s | card hover |
+| Button fill | 0.45s | button hover |
+| Tab underline | 0.4s | tab hover and active |
+| Slide change | 0.6s | slider |
+| Counter | 1.6s | home stats (ease-out cubic, in JavaScript) |
+| Typewriter | about 22ms per character (max about 6s per block) | explanatory text only; About paragraphs one after another |
 
-- Night is set by `data-theme="dark"` on `<html>`, and `color-scheme: dark` is applied.
-- Inverted blocks use the block tokens, so they stay readable in both themes.
-- Images keep their own colors. The certificate frame stays white.
-
-## 6. Motion
-
-All motion uses one easing:
-
-```css
---ease: cubic-bezier(.2, .7, .2, 1);
-```
-
-| Motion | Duration | Usage |
-|---|---|---|
-| Fade and rise on scroll | 0.9s | `.reveal` → `.in`, elements entering the viewport |
-| Card lift | 0.5s | Card hover |
-| Button fill | 0.45s | Button hover |
-| Tab underline | 0.4s | Tab hover and active |
-| Slide change | 0.6s | Slider fade-up |
-| Counter | 1.6s | Home stats (JavaScript, ease-out cubic) |
-| Typewriter | about 22ms per character (faster for very long blocks, max about 6s) | Explanatory text only (intro, lead, long paragraphs, card and step descriptions, FAQ answers). Characters are typed one by one, line by line, in reading order (English and Arabic). The block height is locked during typing so the page does not jump. A blinking accent caret (`.typing`) shows while typing. Headings never type. Skipped under reduced motion |
-
-**Rules:**
-- No motion longer than 1.6s.
-- All motion is disabled under `prefers-reduced-motion`.
-- Motion supports content. It does not decorate.
+Rules: no motion longer than 1.6s except the typewriter; the typewriter never runs on headings; reduced motion disables all motion and shows text at once.
 
 ---
 
-## 7. Responsive
+## 8. Responsive
 
-| Breakpoint | Change |
+| Width | Change |
 |---|---|
-| Above 1100px | Profile photo absolutely positioned beside the name |
-| Up to 900px | Cards and contact become one column, steps become two columns, footer top stacks |
-| Up to 720px | Header 64px, tabs 50px, most grids one column, footer link columns two columns, smaller padding |
-| Up to 480px | Footer columns one column, smallest button and chip sizes |
+| Above 1100px | profile photo beside the name |
+| Up to 900px | cards, contact, and certificates go to one column; steps to two; footer stacks |
+| Up to 720px | header 64px, tabs 50px, most grids one column, footer link columns two, bot becomes a bottom bar, smaller padding |
+| Up to 480px | footer one column; smallest button and chip sizes |
 
-**Rules:**
-- Horizontal padding: `clamp(20px, 5vw, 64px)`.
-- Tabs scroll horizontally with no visible scrollbar.
-- Form inputs use 16px text on mobile.
+Tabs scroll horizontally without a visible scrollbar. No horizontal page scroll at any width (checked).
 
 ---
 
-## 8. RTL and LTR
+## 9. RTL and LTR
 
-- Default `dir="ltr"` (English). Arabic switches to `dir="rtl"`.
-- Latin words inside Arabic text are wrapped in `<span class="ltr">`.
-- Phone numbers and the handle always use `direction: ltr`.
-- Cards, chips, and footer columns mirror through `dir`.
+- Default `dir="ltr"` (English). Arabic page and language switch use `dir="rtl"`.
+- Latin words inside Arabic text are wrapped in `.ltr` or `<bdi dir="ltr">`.
+- Phone numbers, the handle, and URLs always render left to right (`direction: ltr`).
+- Cards, chips, and footer columns mirror with `dir`.
 
 ---
 
-## 9. Accessibility
+## 10. Accessibility
 
-- Every image has a descriptive `alt`.
-- Icon-only buttons have an `aria-label`.
+- Every image has a descriptive `alt`. Icon-only buttons have an `aria-label`.
 - Focus ring: `outline: 2px solid var(--accent)`, `outline-offset: 3px`.
-- Text and background contrast is readable.
+- Text meets contrast on its panel colour, including glass panels (check after any change to glass opacity).
 - `<html lang>` and `dir` update with the language.
-- No information is conveyed by color alone.
+- No information is conveyed by colour alone.
+- Reduced-motion preference is respected.
 
 ---
 
-## 10. Before Changing the Design
+## 11. Changelog (design)
 
-- Use existing colors, fonts, radii, and easing from this file. If you need something new, add it here.
-- Test at 1440px, 720px, and 390px.
-- Confirm motion turns off with `prefers-reduced-motion`.
-- Confirm both Arabic and English read correctly.
-- Update this file in the same turn.
+- 2026-12-11: Editorial light theme with one accent; single-page layout; counters; slider; team filter; footer.
+- 2026-12-17: Certificates and languages cards; qualifications in About; compact team cards; CV page.
+- 2026-12-20: Glass layer over the same colours; certificates in three columns; languages as cards; phone lines block; FAQ to ten items; WebP images.
+- 2026-12-21: Certificate cards have one layout: image first (fixed 4:3 frame, white, object-fit contain), then title (2 lines), description (3 lines), date, tags, and the verify button pinned to the bottom. Cards in a row have equal height. Applies to all screen sizes.
+- 2026-12-23: Headings reduced to 70%: hero name `clamp(2.24rem, 6.65vw, 5.6rem)`, page and section titles `clamp(1.96rem, 5.6vw, 4.55rem)`, subsection titles `clamp(1.26rem, 2.8vw, 1.82rem)`. Set at the end of `styles.css` (overrides the earlier values, including the mobile media rules).
+- 2026-12-23: Logo follows the name everywhere the name is written: the hero name (CSS `::after`), the name in the About paragraph (`span.nm` / `strong.nm`), the CV header (`img.name-logo`), and the footer brand. The logo is 0.5em tall (half the type size) and 0.845em wide (its own proportion), with a 0.22em gap. The header shows the handle, not the name, so it has no logo.
+- 2026-12-23: Logo size set to 50% of the type size (height 0.5em) in the hero, About text, footer, and CV header.
 
----
-
-## 11. Changelog (Design)
-
-- 2026-12-11: Editorial light theme (paper, ink, accent). Single-page layout with anchored sections. Six-number stat grid with counters. Skills cards with one full-width card. Certificate cards with images. Dark multi-column footer with back-to-top pill.
-- 2026-12-11: Added the A98 guide bot panel (fixed bottom-end, section indicator, up and down buttons, collapse toggle).
-- 2026-12-11: Guide bot simplified to a name circle with an arrow above and below. No text.
-- 2026-12-11: Added day and night themes (tokens and inverted block tokens). Bot menu added with language and theme controls.
-- 2026-12-11: Fixed night-mode nav bar (background now follows the theme token instead of a fixed light color). Added typewriter effect to headings and intro text.
-- 2026-12-11: Typewriter limited to explanatory text. Headings stay static.
-- 2026-12-11: Long paragraphs now fill in word by word across all lines at once (no line-by-line typing). Layout is reserved.
-- 2026-12-11: Typewriter now types character by character, line by line, in reading order, for English and Arabic. The next line starts only after the previous one is complete.
