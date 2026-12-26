@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://abdullah191298.github.io/web-a98/sitemap.xml
