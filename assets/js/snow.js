@@ -1,10 +1,10 @@
-/* Falling snow background + gradual snow accumulation on glass cards.
+/* Falling snowflakes (six-branch stars) and cloud-shaped snow on glass cards.
    Respects prefers-reduced-motion and pauses when the tab is hidden. */
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var dark = document.documentElement.getAttribute("data-theme") === "dark";
 
-  /* ---------- 1. Add organic snow-cap SVG to the top edge of glass cards ---------- */
+  /* ---------- 1. Cloud-shaped snow cap on the top edge of glass cards ---------- */
   var cardSelectors = [
     ".spatial-profile-card",
     ".spatial-proj-card",
@@ -13,27 +13,12 @@
     ".dir-item",
     ".step",
     ".contact-card",
-    ".social-card"
+    ".social-card",
+    ".slide"
   ];
   var cards = document.querySelectorAll(cardSelectors.join(","));
-  var paths = [
-    "M0,18 L0,9 C22,3 44,12 72,7 C100,2 128,11 160,6 C192,1 224,10 256,6 C288,2 320,11 352,7 C376,4 390,9 400,10 L400,18 Z",
-    "M0,18 L0,11 C28,5 58,13 92,7 C124,2 158,10 194,5 C230,1 268,11 304,6 C340,2 372,10 400,8 L400,18 Z",
-    "M0,18 L0,8 C26,3 54,10 86,6 C118,1 152,12 188,6 C224,2 256,9 292,5 C328,1 364,10 400,9 L400,18 Z"
-  ];
-
-  cards.forEach(function (card, idx) {
-    if (card.querySelector(".snow-cap")) return;
+  cards.forEach(function (card) {
     card.classList.add("has-snow");
-    var cap = document.createElement("span");
-    cap.className = "snow-cap";
-    cap.setAttribute("aria-hidden", "true");
-    var d = paths[idx % paths.length];
-    cap.innerHTML =
-      '<svg viewBox="0 0 400 18" preserveAspectRatio="none">' +
-      '<path d="' + d + '"/>' +
-      "</svg>";
-    card.appendChild(cap);
   });
 
   if (reduce) {
@@ -44,6 +29,7 @@
   /* Gradually accumulate snow on cards over ~18 seconds after load */
   var buildStart = performance.now();
   var buildDuration = 18000;
+  var buildRaf = 0;
   function updateBuild(now) {
     var p = Math.min(1, (now - buildStart) / buildDuration);
     /* Ease-out cubic so snow settles noticeably early then gently tops off */
@@ -53,9 +39,9 @@
       buildRaf = requestAnimationFrame(updateBuild);
     }
   }
-  var buildRaf = requestAnimationFrame(updateBuild);
+  buildRaf = requestAnimationFrame(updateBuild);
 
-  /* ---------- 2. Falling snow canvas in the background ---------- */
+  /* ---------- 2. Falling star-shaped snowflakes in the background ---------- */
   var canvas = document.createElement("canvas");
   canvas.className = "snow-canvas";
   canvas.setAttribute("aria-hidden", "true");
@@ -69,23 +55,44 @@
   var raf = 0;
 
   function countForWidth(w) {
-    if (w < 600) return 45;
-    if (w < 1100) return 70;
-    return 95;
+    if (w < 600) return 40;
+    if (w < 1100) return 60;
+    return 85;
   }
 
   function makeFlake(randomY) {
-    var r = 1.1 + Math.random() * 3.4;
+    var r = 2.6 + Math.random() * 3.2;          /* arm length in px */
     return {
       x: Math.random() * W,
-      y: randomY ? Math.random() * H : -10 - Math.random() * 60,
+      y: randomY ? Math.random() * H : -12 - Math.random() * 60,
       r: r,
-      vy: 0.35 + (r / 4.5) * 1.15 + Math.random() * 0.35,
+      vy: 0.35 + (r / 6) * 0.9 + Math.random() * 0.35,
       swayAmp: 0.35 + Math.random() * 0.85,
       swaySpeed: 0.006 + Math.random() * 0.012,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.45 + Math.random() * 0.5
+      angle: Math.random() * Math.PI,
+      spin: (Math.random() < 0.5 ? -1 : 1) * (0.004 + Math.random() * 0.012),
+      alpha: 0.55 + Math.random() * 0.4
     };
+  }
+
+  /* Six-branch star: each arm has two small side branches (a classic snowflake) */
+  function drawStar(x, y, r, a) {
+    var PI3 = Math.PI / 3;
+    ctx.beginPath();
+    for (var k = 0; k < 6; k++) {
+      var ang = a + k * PI3;
+      var cx = Math.cos(ang), sy = Math.sin(ang);
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + cx * r, y + sy * r);
+      var bx = x + cx * r * 0.62, by = y + sy * r * 0.62;
+      var side = r * 0.32;
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + Math.cos(ang + 0.85) * side, by + Math.sin(ang + 0.85) * side);
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + Math.cos(ang - 0.85) * side, by + Math.sin(ang - 0.85) * side);
+    }
+    ctx.stroke();
   }
 
   function resize() {
@@ -105,32 +112,33 @@
 
   function tick() {
     ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = "round";
 
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.phase += f.swaySpeed;
+      f.angle += f.spin;
       f.y += f.vy;
       f.x += Math.sin(f.phase) * f.swayAmp;
 
-      if (f.y > H + 12) {
+      if (f.y > H + 14) {
         flakes[i] = makeFlake(false);
         continue;
       }
-      if (f.x < -12) f.x = W + 10;
-      else if (f.x > W + 12) f.x = -10;
+      if (f.x < -14) f.x = W + 10;
+      else if (f.x > W + 14) f.x = -10;
 
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       if (dark) {
-        ctx.fillStyle = "rgba(240, 249, 255, " + f.alpha.toFixed(2) + ")";
-        ctx.shadowColor = "rgba(186, 230, 253, 0.55)";
-        ctx.shadowBlur = f.r > 2.8 ? 6 : 2;
+        ctx.strokeStyle = "rgba(240, 249, 255, " + f.alpha.toFixed(2) + ")";
+        ctx.shadowColor = "rgba(186, 230, 253, 0.6)";
+        ctx.shadowBlur = f.r > 4 ? 6 : 2;
       } else {
-        ctx.fillStyle = "rgba(255, 255, 255, " + Math.min(1, f.alpha + 0.12).toFixed(2) + ")";
-        ctx.shadowColor = "rgba(14, 116, 178, 0.24)";
-        ctx.shadowBlur = f.r > 2.5 ? 5 : 2;
+        ctx.strokeStyle = "rgba(255, 255, 255, " + Math.min(1, f.alpha + 0.12).toFixed(2) + ")";
+        ctx.shadowColor = "rgba(14, 116, 178, 0.28)";
+        ctx.shadowBlur = f.r > 4 ? 5 : 2;
       }
-      ctx.fill();
+      ctx.lineWidth = Math.max(0.9, f.r * 0.32);
+      drawStar(f.x, f.y, f.r * 2.1, f.angle);
     }
     ctx.shadowBlur = 0;
     raf = requestAnimationFrame(tick);

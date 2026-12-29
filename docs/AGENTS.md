@@ -42,6 +42,9 @@ web-A98/
 │   ├── js/main.js              SOURCE — language, copy, WhatsApp form, meta titles
 │   ├── js/enhancements.js      SOURCE — reveal, counters, slider, typewriter, team filter
 │   ├── js/bot.js               SOURCE — guide bot (sections, menu, theme)
+│   ├── js/snow.js              SOURCE — falling snow and snow caps on glass cards
+│   ├── js/logo3d.js            SOURCE — animated 3D logo (header and footer)
+│   ├── js/bg3d.js              UNUSED — honeycomb background (not loaded)
 │   ├── js/translations.js      GENERATED from build/content/strings.yaml
 │   ├── img/*.webp              certificate images and portrait.webp (WebP, 900px / 360px)
 │   ├── img/portrait.png        PNG for the CV and the share image
@@ -293,4 +296,8 @@ Libraries used: PyYAML, Jinja2, BeautifulSoup (bs4), Pillow, WeasyPrint. Playwri
 - 2026-12-29: Made the floating pill navigation bar (`.tabbar`) sticky on scroll directly beneath the sticky `.titlebar` (`top: 84px` desktop, `78px`/`74px` mobile) and added `scroll-margin-top` to `section.section` so anchored headings never tuck under the sticky bars.
 - 2026-12-29: Removed the two side badges (`300+ Molds` and `CSWP 2026`) from the home hero (`.spatial-hero`) and centered `.spatial-profile-card` cleanly (`max-width: 720px`).
 - 2026-12-29: Added falling background snow and progressive snow accumulation on top of glass cards (`assets/js/snow.js`, `.snow-canvas`, `.snow-cap`). Adapts to light/dark themes, pauses when the tab is hidden, and respects `prefers-reduced-motion`.
-
+- 2026-12-29 (fix pass): snow canvas moved behind the content (`z-index: -1`; it was over the text). Attributes that differ by language now come from `strings.yaml` through `data-attr` (`aria_core_stack`, `aria_featured`, `aria_team_filter`, `portrait_alt`). Earlier, the Arabic page had these edited by hand in the generated file; that edit would have been lost on the next build.
+- 2026-12-29 (shape update): falling snow is drawn as six-branch star snowflakes (`snow.js`, `drawStar`). Snow on the cards is a cloud silhouette (three SVG paths with rounded puffs).
+- 2026-12-29 (cap fix): the snow cap is now pure CSS (`.snow-cap` gradient puffs with a flat base, fixed size, no stretching). It used to be an SVG with `preserveAspectRatio="none"`, which flattened the puffs into a strip on wide cards.
+- 2026-12-29 (cap style): the snow cap is a thin frosted strip on the top edge of each card (soft white-blue gradient, scalloped lower edge via mask). Replaces the round puffs.
+- 2026-12-29 (integration): snow is now part of each surface, not an overlay. `.has-snow::before` is an inner layer clipped to the element's own radius (cards, stats, steps, contact and social cards, project cards, profile card, and slider slides `.slide`). The old `.snow-cap` element and its SVG/gradient overlay are removed. `snow.js` only adds the class and runs the build.

@@ -1434,57 +1434,35 @@ html[data-theme="dark"] .site-footer{background:rgba(7,16,26,.80)!important}
   .spatial-cta-row .btn{flex:1;justify-content:center}
 }
 
-/* ---------- falling snow & snow accumulation on glass cards (assets/js/snow.js) ---------- */
-:root{--snow-build:0.15}
+/* ---------- falling snow & snow on surfaces (assets/js/snow.js) ---------- */
+:root{--snow-build:0.15;--snow-c:#ffffff;--snow-c2:rgba(255,255,255,.86)}
 canvas.snow-canvas{
   position:fixed;
   inset:0;
   width:100vw;
   height:100vh;
-  z-index:1;
+  z-index:-1;
   pointer-events:none;
 }
+/* Snow is part of the surface: an inner layer clipped to the element's own shape.
+   isolation keeps it under the text and above the element's background. */
 .has-snow{
   position:relative;
-  overflow:visible;
+  isolation:isolate;
 }
-.snow-cap{
+.has-snow::before{
+  content:"";
   position:absolute;
-  top:-9px;
-  left:10px;
-  right:10px;
-  height:18px;
-  z-index:4;
+  inset:0;
+  border-radius:inherit;
+  z-index:-1;
   pointer-events:none;
-  transform-origin:bottom center;
-  transform:scaleY(var(--snow-build));
-  opacity:calc(0.45 + var(--snow-build) * 0.55);
-  filter:drop-shadow(0 3px 5px rgba(12,60,104,.16));
+  background:
+    radial-gradient(circle at 50% 0, var(--snow-c) 0 8px, transparent 8.6px) 0 0 / 16px calc(var(--snow-build) * 11px) repeat-x,
+    linear-gradient(180deg, var(--snow-c) 0%, var(--snow-c) 60%, var(--snow-c2) 100%) 0 0 / 100% calc(var(--snow-build) * 7px) no-repeat;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
 }
-.snow-cap svg{
-  display:block;
-  width:100%;
-  height:100%;
-}
-.snow-cap path{
-  fill:rgba(255,255,255,.92);
-  stroke:rgba(224,242,254,.95);
-  stroke-width:0.8;
-}
-html[data-theme="dark"] .snow-cap{
-  filter:drop-shadow(0 3px 6px rgba(0,0,0,.38));
-}
-html[data-theme="dark"] .snow-cap path{
-  fill:rgba(240,249,255,.88);
-  stroke:rgba(186,230,253,.45);
-}
-.spatial-profile-card > .snow-cap{
-  left:22px;
-  right:22px;
-  top:-11px;
-  height:20px;
-}
+html[data-theme="dark"]{--snow-c:#f0f9ff;--snow-c2:rgba(240,249,255,.78)}
 @media (prefers-reduced-motion:reduce){
   canvas.snow-canvas{display:none}
-  .snow-cap{transform:scaleY(1);opacity:.9}
 }
