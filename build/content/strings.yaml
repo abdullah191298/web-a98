@@ -140,6 +140,10 @@ ar:
   hero_cv: تحميل السيرة الذاتية (PDF)
   hero_kicker: مصمم ومبرمج
   hero_title: عبدالله محمد حسين
+  aria_core_stack: المجالات الأساسية
+  aria_featured: مشاريع مختارة
+  aria_team_filter: فلترة الفريق
+  portrait_alt: عبدالله محمد حسين
   hero_work: عرض الأعمال
   how_lead: نفس الطريقة في كل مشروع، من الفكرة لحد التسليم.
   how_title: خطوات العمل
@@ -406,6 +410,10 @@ en:
   hero_cv: Download CV (PDF)
   hero_kicker: Designer & Programmer
   hero_title: Abdullah Mohammed Hussein
+  aria_core_stack: Core stack
+  aria_featured: Featured projects
+  aria_team_filter: Filter team
+  portrait_alt: Abdullah Mohammed Hussein
   hero_work: View work
   how_lead: The same approach on every project, from the idea to delivery.
   how_title: How I work

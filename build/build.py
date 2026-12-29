@@ -116,6 +116,13 @@ def bake_page(lang):
         else:
             el.string = val
 
+    for el in soup.select("[data-attr]"):
+        for pair in el["data-attr"].split(";"):
+            attr, _, key = pair.strip().partition(":")
+            if key in STR[lang]:
+                el[attr] = STR[lang][key]
+        del el["data-attr"]
+
     def meta(attr, name, content):
         tag = soup.find("meta", attrs={attr: name})
         if tag is None:

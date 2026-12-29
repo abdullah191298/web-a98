@@ -70,7 +70,8 @@ What it does:
 Libraries used: PyYAML, Jinja2, BeautifulSoup (bs4), Pillow, WeasyPrint. Playwright is used only for checks.
 
 **Rules for the sources:**
-- Every `data-key` used in `src/index.src.html` must exist in both `ar` and `en` in `strings.yaml`. The build does not fail on a missing key, so check it.
+- Every `data-key` used in `src/index.src.html` must exist in both `ar` and `en` in `strings.yaml`.
+- Attributes that differ by language (`alt`, `aria-label`) use `data-attr="alt:key"` (several pairs separated by `;`). The build writes the value from `strings.yaml` for each page. Never type an Arabic or English attribute straight into a generated page. The build does not fail on a missing key, so check it.
 - Keys are unique. Search before adding.
 - Text with HTML (`<strong>`, `<span class="ltr">`, `<bdi>`, `<div class="phone-lines">`) is allowed in `strings.yaml`.
 - The base URL is `base_url` in `site.yaml`. Change it only if the domain moves; then update the sitemap, robots and JSON-LD through the build.
